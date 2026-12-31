@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:18
+    container_name: migracheck-db
+    environment:
+      POSTGRES_USER: migracheck
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: migracheck
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "migracheck"]
+      interval: 2s
+      retries: 15
